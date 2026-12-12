@@ -9,6 +9,7 @@ Exit-Code 1, wenn ein Fehler gefunden wurde.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
@@ -65,17 +66,21 @@ def pruefe_daten(entries: list[dict]) -> list[str]:
 
 
 def pruefe_link(url: str) -> tuple[str, str | None]:
+    import time
     import requests
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=20, allow_redirects=True, stream=True)
-        r.close()
-        if r.status_code in (401, 403, 429):
-            return url, f"WARN HTTP {r.status_code} – Seite sperrt automatische Abrufe, im Browser prüfen"
-        if r.status_code >= 400:
-            return url, f"HTTP {r.status_code}"
-        return url, None
-    except requests.RequestException as ex:
-        return url, type(ex).__name__
+    for versuch in (1, 2):  # ein zweiter Versuch bei Zeitüberschreitung oder Verbindungsabbruch
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=30, allow_redirects=True, stream=True)
+            r.close()
+            if r.status_code in (401, 403, 429):
+                return url, f"WARN HTTP {r.status_code} – Seite sperrt automatische Abrufe, im Browser prüfen"
+            if r.status_code >= 400:
+                return url, f"HTTP {r.status_code}"
+            return url, None
+        except requests.RequestException as ex:
+            if versuch == 2:
+                return url, type(ex).__name__
+            time.sleep(5)
 
 
 def main() -> int:
@@ -96,6 +101,13 @@ def main() -> int:
         print("  ✗", f)
     if not fehler:
         print("  ✓ alles in Ordnung")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Als Anmerkungen ausgeben: auf der Seite des Laufs auch ohne Anmeldung sichtbar
+        for f in fehler:
+            print(f"::error::{f}")
+        if "--offline" not in sys.argv:
+            for u, f in warn:
+                print(f"::warning::{f}: {u}")
     return 1 if fehler else 0
 
 
