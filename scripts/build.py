@@ -18,7 +18,8 @@ OUT = ROOT / "docs"
 SITE = {
     "name": "Regulatory Radar",
     "claim": "Energie & Smart Metering",
-    "autor": "Alexej Schmidt",  # erscheint im Footer
+    "autor": "Alexej S.",  # erscheint im Footer – bewusst abgekürzt
+    "profil": "https://github.com/lexx369",
 }
 
 RELEVANZ_TEXT = {"hoch": "Relevanz hoch", "mittel": "Relevanz mittel", "niedrig": "Relevanz niedrig"}
@@ -80,7 +81,7 @@ def page(title: str, active: str, body: str, stand: str) -> str:
 <header class="top"><div class="wrap"><a class="brand" href="index.html">{e(SITE['name'])} <span>· {e(SITE['claim'])}</span></a>
 <nav class="nav">{nav}</nav></div></header>
 <main class="wrap">{body}</main>
-<footer class="wrap">Privates, nicht kommerzielles Projekt von {e(SITE['autor'])} · Stand {e(stand)} ·
+<footer class="wrap">Privates, nicht kommerzielles Projekt von <a href="{e(SITE['profil'])}">{e(SITE['autor'])}</a> · Stand {e(stand)} ·
 Keine Rechtsberatung – maßgeblich ist immer der verlinkte Originaltext. Jeder Eintrag nennt seine Primärquelle und das Datum der letzten Prüfung.</footer>
 </body></html>"""
 
@@ -201,10 +202,14 @@ def main() -> None:
         if g in seen or g not in groups:
             continue
         seen.add(g)
+
+        def belegt(s: dict) -> str:
+            return ", ".join('<a href="alle.html#%s">%s</a>' % (e(x["id"]), e(x["kurztitel"])) for x in s["belegt"])
+
         rows = "".join(
             f'<tr><td><a href="{e(s["url"])}">{e(s["titel"])}</a></td>'
             f'<td>{"Primärquelle" if s["typ"] == "primär" else "Einordnung"}</td>'
-            f'<td>{", ".join(f"<a href=\"alle.html#{e(x["id"])}\">{e(x["kurztitel"])}</a>" for x in s["belegt"])}</td></tr>'
+            f"<td>{belegt(s)}</td></tr>"
             for s in sorted(groups[g], key=lambda s: s["titel"])
         )
         quellen_body += f'<h2 class="sec">{e(g)}</h2><table><thead><tr><th>Quelle</th><th>Art</th><th>Belegt</th></tr></thead><tbody>{rows}</tbody></table>'

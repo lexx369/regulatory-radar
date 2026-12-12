@@ -34,6 +34,14 @@ python scripts/check.py
 python scripts/build.py
 ```
 
+## Betrieb
+
+**Neuer oder geänderter Eintrag:** Aussage gegen die Primärquelle prüfen → Block in `data/entries.json` ergänzen (Pflichtfelder siehe `scripts/check.py`, mindestens eine Quelle mit `"typ": "primär"`, Unklares ins Feld `offen`) → `check.py` und `build.py` ausführen → committen. Vor dem Push `git pull --rebase`, weil der tägliche Lauf eigene Commits erzeugt.
+
+**Täglicher Lauf:** GitHub Actions holt um 05:15 UTC die Newsfeeds, prüft die Daten, baut die Seite und veröffentlicht nur bei Änderungen. Manuell startbar unter *Actions → Täglich aktualisieren → Run workflow*. Ist eine Prüfung älter als 90 Tage, erscheint eine Warnung im Lauf.
+
+**Linkprüfung:** HTTP 403 bei einzelnen Seiten (z. B. iso.org) ist eine Sperre für automatische Abrufe, kein toter Link – solche Links werden als Hinweis ausgewiesen und im Browser bestätigt.
+
 ## Hinweise
 
 Privates, nicht kommerzielles Projekt. Keine Rechtsberatung – maßgeblich ist immer der verlinkte Originaltext. Normen von ISO und IEC sind kostenpflichtig; hier stehen nur Ausgabestand, Bedeutung und Control-Nummern, keine Normtexte.
