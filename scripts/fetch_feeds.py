@@ -1,6 +1,6 @@
 """Holt Meldungen aus offiziellen Newsfeeds und filtert sie nach Stichworten.
 
-Ergebnis: data/feed.json â€“ Grundlage der Seite Â»EingangÂ«. Alles hier ist ungeprÃ¼ft;
+Ergebnis: data/feed.json – Grundlage der Seite »Eingang«. Alles hier ist ungeprüft;
 erst nach Bewertung wird daraus ein Eintrag in data/entries.json.
 Aufruf:  python scripts/fetch_feeds.py
 """
@@ -18,15 +18,15 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; regulatory-radar/1.0)"}
-TAGE = 60          # wie weit zurÃ¼ck
+TAGE = 60          # wie weit zurück
 MAX_ITEMS = 80
 
-# (Name, URL, nur Kernthemen Ã¼bernehmen?)
+# (Name, URL, nur Kernthemen übernehmen?)
 FEEDS = [
-    ("BSI â€“ Presse", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=520150", False),
-    ("BSI â€“ Produktzertifizierung", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Produktzertifizierung.xml?nn=520150", False),
-    ("BNetzA â€“ Pressemitteilungen", "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926", False),
-    ("EU-Kommission â€“ Digitalstrategie", "https://digital-strategy.ec.europa.eu/en/rss.xml", False),
+    ("BSI – Presse", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=520150", False),
+    ("BSI – Produktzertifizierung", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Produktzertifizierung.xml?nn=520150", False),
+    ("BNetzA – Pressemitteilungen", "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926", False),
+    ("EU-Kommission – Digitalstrategie", "https://digital-strategy.ec.europa.eu/en/rss.xml", False),
     ("heise Security", "https://www.heise.de/security/rss/news-atom.xml", True),
 ]
 
@@ -34,7 +34,7 @@ FEEDS = [
 KERN = {
     "Smart Meter": r"smart[\s-]?meter|smgw|intelligente[ns]? messsystem",
     "Messstellenbetrieb": r"messstellenbetr|\bmsbg\b|messwesen",
-    "Â§ 14a / Steuerung": r"14a|steuerbare[nr]? verbrauch|netzorientierte steuerung",
+    "§ 14a / Steuerung": r"14a|steuerbare[nr]? verbrauch|netzorientierte steuerung",
     "CRA": r"cyber[\s-]?resilience|\bcra\b",
     "NIS2": r"\bnis[\s-]?2\b|nis2umsucg",
     "KRITIS": r"\bkritis\b|kritis-dachgesetz|kritische[nr]? infrastruktur|critical (entities|infrastructure)",
