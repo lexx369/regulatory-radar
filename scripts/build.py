@@ -98,7 +98,7 @@ def card(x: dict) -> str:
 <span class="pill">{e(x['ebene'])}</span><span class="pill">{e(x['status'])}</span><span class="pill">{e(x['art'])}</span></div>
 <h3>{e(x['titel'])}</h3><div class="sub">{e(x['fundstelle'])}</div>
 <p>{e(x['kurz'])}</p>
-<div class="box"><b>Warum relevant</b>{e(x['warum'])}</div>
+<div class="box why"><b>Warum relevant</b>{e(x['warum'])}</div>
 {f'<ul class="dates">{termine}</ul>' if termine else ''}
 <div class="box"><b>Was das ISMS tun sollte</b>{e(x['isms'])}{f' <br><small>ISO/IEC 27001: {e(controls)}</small>' if controls else ''}</div>
 {f'<div class="box open"><b>Noch offen – beobachten</b>{e(x["offen"])}</div>' if x.get("offen") else ''}
