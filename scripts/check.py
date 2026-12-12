@@ -21,6 +21,9 @@ PFLICHT = ["id", "titel", "kurztitel", "fundstelle", "art", "ebene", "status", "
 EBENEN = {"Unternehmen", "Produkt", "Kunden & Markt"}
 RELEVANZ = {"hoch", "mittel", "niedrig"}
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; regulatory-radar-linkcheck/1.0)"}
+# Portale, die aus GitHub-Rechenzentren (USA) nicht antworten – dort nur Hinweis statt Fehler.
+# Festgestellt am 12.12.2026: alle Links ConnectTimeout auf GitHub, lokal erreichbar.
+SPERRT_RECHENZENTREN = {"gesetze-im-internet.de"}
 
 
 def datum(s: str) -> date | None:
@@ -79,6 +82,12 @@ def pruefe_link(url: str) -> tuple[str, str | None]:
             return url, None
         except requests.RequestException as ex:
             if versuch == 2:
+                host = url.split("/")[2].lower()
+                if (os.environ.get("GITHUB_ACTIONS") == "true"
+                        and isinstance(ex, (requests.ConnectTimeout, requests.ConnectionError))
+                        and any(host == d or host.endswith("." + d) for d in SPERRT_RECHENZENTREN)):
+                    return url, (f"WARN {type(ex).__name__} – Portal sperrt Verbindungen aus Rechenzentren "
+                                 "außerhalb Deutschlands; lokal prüfen")
                 return url, type(ex).__name__
             time.sleep(5)
 
