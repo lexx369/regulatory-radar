@@ -47,15 +47,16 @@ jobs:
           git push
 
   linkcheck:
-    # Wöchentliche Linkprüfung aller Quellen. Läuft getrennt: ein toter Link
-    # färbt diesen Job rot, blockiert aber nicht die tägliche Aktualisierung.
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 5 * * 1'
+    # Wöchentliche Linkprüfung aller Quellen. Das Ergebnis (Schnittstelle aktiv / nicht
+    # verfügbar) wird auf der Quellen-Seite angezeigt. Ein toter Link färbt nur diesen Job rot.
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '45 5 * * 1')
+    needs: update
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main   # neuesten Stand holen, inkl. Commit des update-Jobs
 
       - uses: actions/setup-python@v7
         with:
@@ -65,4 +66,23 @@ jobs:
         run: pip install requests==2.32.4
 
       - name: Linkprüfung aller Quellen
+        id: links
+        continue-on-error: true
         run: python scripts/check.py
+
+      - name: Status auf der Seite veröffentlichen
+        run: |
+          python scripts/build.py
+          git config user.name "regulatory-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/linkstatus.json docs/
+          git diff --cached --quiet && echo "keine Änderungen" && exit 0
+          git commit -m "Linkstatus aktualisiert ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push
+
+      - name: Ergebnis der Linkprüfung
+        if: steps.links.outcome == 'failure'
+        run: |
+          echo "::error::Mindestens ein Quellen-Link ist nicht erreichbar – siehe Anmerkungen oben."
+          exit 1

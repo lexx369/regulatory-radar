@@ -92,6 +92,33 @@ def pruefe_link(url: str) -> tuple[str, str | None]:
             time.sleep(5)
 
 
+def speichere_linkstatus(ergebnisse: list[tuple[str, str | None]]) -> None:
+    """Ergebnis der automatischen Linkprüfung für die Quellen-Seite festhalten.
+
+    aktiv  = automatischer Abruf funktioniert
+    gesperrt = Quelle sperrt automatische Abrufe/Rechenzentren (Inhalt manuell geprüft)
+    fehler = Link nicht erreichbar oder tot → aussortieren bzw. Ersatz suchen
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        jetzt = datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y %H:%M Uhr")
+    except Exception:
+        jetzt = datetime.utcnow().strftime("%d.%m.%Y %H:%M UTC")
+    links = {}
+    for url, befund in ergebnisse:
+        if not befund:
+            links[url] = {"status": "aktiv"}
+        elif befund.startswith("WARN"):
+            links[url] = {"status": "gesperrt", "detail": befund[5:]}
+        else:
+            links[url] = {"status": "fehler", "detail": befund}
+    ort = "GitHub Actions (Rechenzentrum USA)" if os.environ.get("GITHUB_ACTIONS") == "true" else "lokal"
+    out = {"geprueft": jetzt, "ort": ort, "links": links}
+    (ROOT / "data" / "linkstatus.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print(f"Linkstatus gespeichert ({ort}): data/linkstatus.json")
+
+
 def main() -> int:
     entries = json.loads((ROOT / "data" / "entries.json").read_text(encoding="utf-8-sig"))
     fehler = pruefe_daten(entries)
@@ -106,6 +133,8 @@ def main() -> int:
         fehler += [f"Link {f}: {u}" for u, f in kaputt]
         for u, f in warn:
             print(f"  ! {f}: {u}")
+        if os.environ.get("GITHUB_ACTIONS") == "true" or "--save" in sys.argv:
+            speichere_linkstatus(ergebnisse)
     for f in fehler:
         print("  ✗", f)
     if not fehler:
