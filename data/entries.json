@@ -1,0 +1,294 @@
+[
+  {
+    "id": "cra",
+    "titel": "Cyber Resilience Act (CRA)",
+    "kurztitel": "CRA",
+    "fundstelle": "Verordnung (EU) 2024/2847 · gilt unmittelbar in allen EU-Staaten",
+    "art": "EU-Verordnung",
+    "ebene": "Produkt",
+    "status": "Meldepflichten gelten · Hauptpflichten ab 12/2027",
+    "relevanz": "hoch",
+    "kurz": "Hersteller von Produkten mit Software oder Netzanschluss müssen ihre Produkte über den ganzen Lebenszyklus sicher entwickeln, Schwachstellen beheben und Sicherheitsupdates liefern. Seit 11.09.2026 müssen sie aktiv ausgenutzte Schwachstellen und schwere Sicherheitsvorfälle innerhalb von 24 Stunden über die Meldeplattform der ENISA melden.",
+    "warum": "Smart Meter Gateways stehen in Anhang IV – der Liste der »kritischen« Produkte mit der strengsten Konformitätsbewertung. Bei CEN-CENELEC wird dafür eine eigene harmonisierte Norm für Smart Meter Gateways erarbeitet. Auch Steuerboxen und Management-Software fallen als Produkte mit digitalen Elementen unter den CRA. In Deutschland wird das BSI nach dem vom Bundestag beschlossenen CRA-Durchführungsgesetz Marktüberwachungsbehörde, notifizierende Behörde für Konformitätsbewertungsstellen und koordinierendes CSIRT für die Meldungen.",
+    "termine": [
+      {"datum": "2026-06-11", "was": "CRA: Regeln für Konformitätsbewertungsstellen gelten"},
+      {"datum": "2026-09-11", "was": "CRA: Meldepflicht für ausgenutzte Schwachstellen und schwere Vorfälle (24 h / 72 h / Abschlussbericht)"},
+      {"datum": "2026-10-16", "was": "CRA: BSI meldet – Bundestag hat das CRA-Durchführungsgesetz verabschiedet"},
+      {"datum": "2027-12-11", "was": "CRA: alle Hauptpflichten gelten (Security by Design, Schwachstellenmanagement, CE-Kennzeichnung)"}
+    ],
+    "isms": "Schwachstellen- und Meldeprozess (PSIRT) mit 24-h-Fähigkeit und Vertretung, SBOM je Produkt, öffentlicher Meldeweg für Sicherheitsforscher, Supportzeitraum festlegen. Sichere Entwicklung im ISMS verankern und mit der Produktzertifizierung verzahnen.",
+    "iso27001": ["A.5.24–5.26", "A.5.31", "A.8.8", "A.8.25–8.29"],
+    "quellen": [
+      {"titel": "Amtsblatt der EU – Verordnung (EU) 2024/2847", "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj", "typ": "primär"},
+      {"titel": "EU-Kommission – CRA Reporting", "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting", "typ": "primär"},
+      {"titel": "BSI – CRA-Durchführungsgesetz verabschiedet (16.10.2026)", "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261020_CRA-Durchf%C3%BChrungsgesetz.html", "typ": "primär"},
+      {"titel": "CEN-CENELEC – CRA-Norm für Smart Meter Gateways (Webinar 02/2026)", "url": "https://www.cencenelec.eu/media/CEN-CENELEC/Events/Webinars/2026/2026-02-23_cra-standards-unlocked-cybersecurity-requirements-for-smgw_final.pdf", "typ": "sekundär"}
+    ],
+    "offen": "Zu Bundesrat und Inkrafttreten des deutschen CRA-Durchführungsgesetzes nennt die BSI-Meldung noch kein Datum.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "nis2",
+    "titel": "NIS2 in Deutschland – BSI-Gesetz (NIS2UmsuCG)",
+    "kurztitel": "NIS2 / BSIG",
+    "fundstelle": "NIS-2-Umsetzungs- und Cybersicherheitsstärkungsgesetz · BSIG §§ 28 ff. · in Kraft seit 06.12.2025",
+    "art": "Bundesgesetz",
+    "ebene": "Unternehmen",
+    "status": "in Kraft",
+    "relevanz": "hoch",
+    "kurz": "Rund 29.500 Unternehmen in Deutschland müssen Risikomanagement-Maßnahmen in zehn Bereichen umsetzen, sich beim BSI registrieren und erhebliche Sicherheitsvorfälle melden: Frühwarnung in 24 Stunden, Meldung in 72 Stunden, Abschlussmeldung nach einem Monat. Die Geschäftsleitung haftet und muss sich schulen lassen.",
+    "warum": "Hersteller elektronischer Geräte gehören zum Sektor »Verarbeitendes Gewerbe«; ab 50 Beschäftigten oder mehr als 10 Mio. € Umsatz gelten sie in der Regel als »wichtige Einrichtung«. Unabhängig davon fallen Netz- und Messstellenbetreiber als Kunden darunter und geben Anforderungen an ihre Lieferanten weiter (Sicherheit der Lieferkette).",
+    "termine": [
+      {"datum": "2025-12-06", "was": "NIS2UmsuCG in Kraft – Pflichten gelten ohne Übergangsfrist"},
+      {"datum": "2026-03-06", "was": "NIS2: gesetzliche Registrierungsfrist beim BSI (3 Monate)"},
+      {"datum": "2026-07-31", "was": "NIS2: vom BSI gewährte Nachfrist zur Registrierung endet"}
+    ],
+    "isms": "Betroffenheit dokumentiert prüfen, Registrierung nachweisen, Meldeprozess mit Fristen und Vertretung, Schulung der Geschäftsleitung, die zehn Maßnahmenbereiche gegen Anhang A der ISO 27001 abgleichen (ein Großteil ist mit einem zertifizierten ISMS bereits abgedeckt).",
+    "iso27001": ["Kap. 4.2", "Kap. 5.1", "A.5.19–5.22", "A.5.24–5.26", "A.5.31"],
+    "quellen": [
+      {"titel": "BSI-Gesetz (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/bsig_2025/", "typ": "primär"},
+      {"titel": "BSI – NIS-2-regulierte Unternehmen", "url": "https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/nis-2-regulierte-unternehmen_node.html", "typ": "primär"},
+      {"titel": "BSI – Ein Jahr NIS-2-Umsetzung (04.12.2026)", "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261204_NIS2_resiliente-Cybernation.html", "typ": "primär"},
+      {"titel": "ZfK – NIS2-Nachfrist und Bußgelder", "url": "https://www.zfk.de/digitalisierung/it/nis2-bsi-registrierung-nachfrist-stadtwerke-bussgelder", "typ": "sekundär"}
+    ],
+    "offen": "Ob ein bestimmtes Unternehmen »wichtige Einrichtung« ist, hängt von Tätigkeit, Größe und Umsatz ab und ist einzeln zu prüfen. Laut BSI waren am 30.09.2026 rund 20.100 Einrichtungen registriert; das BSI hat erste Schritte zu Bußgeldverfahren gegen nicht registrierte Unternehmen eingeleitet.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "msbg",
+    "titel": "Messstellenbetriebsgesetz (MsbG) – Smart-Meter-Rollout",
+    "kurztitel": "MsbG",
+    "fundstelle": "MsbG §§ 29, 30, 45 · zuletzt grundlegend geändert durch das GNDEW (2023) und 2025",
+    "art": "Bundesgesetz",
+    "ebene": "Kunden & Markt",
+    "status": "in Kraft · Rollout-Quoten laufen",
+    "relevanz": "hoch",
+    "kurz": "Das Gesetz legt fest, wer ein intelligentes Messsystem (digitaler Zähler + Smart Meter Gateway) bekommt und bis wann. Pflicht ist es unter anderem bei mehr als 6.000 kWh Jahresverbrauch, bei steuerbaren Verbrauchern nach § 14a EnWG und bei Erzeugungsanlagen über 7 kW. Die Messstellenbetreiber müssen feste Quoten erreichen, zuletzt 90 % bis Ende 2032.",
+    "warum": "Die Quoten bestimmen die Nachfrage nach Gateways und Steuertechnik. Für Pflichteinbauten mit Steuerung verlangt das Gesetz neben dem Gateway auch eine Steuerungseinrichtung. Die Bundesnetzagentur überwacht den Fortschritt und hat im März 2026 Verfahren gegen 77 Messstellenbetreiber eingeleitet, die mit dem Rollout noch nicht begonnen hatten.",
+    "termine": [
+      {"datum": "2025-12-31", "was": "MsbG: mind. 20 % der Pflicht-Messstellen (Verbraucher) ausgestattet"},
+      {"datum": "2026-12-31", "was": "MsbG: 90 % der seit 25.02.2025 neu auszustattenden Messstellen und neuen Anlagen ausgestattet"},
+      {"datum": "2028-12-31", "was": "MsbG: nächste 90-%-Quote; 50 % der Erzeugungsanlagen aus 2018–2025"},
+      {"datum": "2032-12-31", "was": "MsbG: 90 % aller Pflichtfälle mit intelligentem Messsystem"}
+    ],
+    "isms": "Rollout-Spitzen sind ein BCM-Thema (Lieferfähigkeit, Fertigungspartner, Logistik). Datenschutzregeln des MsbG für Messwerte in Test- und Serviceprojekten berücksichtigen.",
+    "iso27001": ["A.5.29–5.30", "A.5.21", "A.5.34"],
+    "quellen": [
+      {"titel": "MsbG § 45 (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/messbg/__45.html", "typ": "primär"},
+      {"titel": "MsbG § 29 (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/messbg/__29.html", "typ": "primär"},
+      {"titel": "Bundesnetzagentur – Roll-out intelligenter Messsysteme", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/NetzzugangMesswesen/Mess-undZaehlwesen/iMSys/start.html", "typ": "primär"}
+    ],
+    "offen": "In der Branche wird eine Verschiebung der Quote Ende 2026 diskutiert; ein beschlossener Gesetzentwurf liegt nach aktuellem Stand nicht vor – bis dahin gelten die Fristen unverändert.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "14a",
+    "titel": "§ 14a EnWG – steuerbare Verbrauchseinrichtungen",
+    "kurztitel": "§ 14a EnWG",
+    "fundstelle": "Energiewirtschaftsgesetz § 14a · BNetzA-Festlegung BK6-22-300",
+    "art": "Bundesgesetz + Festlegung BNetzA",
+    "ebene": "Kunden & Markt",
+    "status": "in Kraft seit 01.01.2024",
+    "relevanz": "hoch",
+    "kurz": "Netzbetreiber dürfen neue Wärmepumpen, Wallboxen, Klimaanlagen und Batteriespeicher über 4,2 kW bei drohender Überlastung des Netzes vorübergehend dimmen. Im Gegenzug zahlen die Kunden weniger Netzentgelt. Gesteuert wird digital über das Smart Meter Gateway und eine Steuerungseinrichtung.",
+    "warum": "Die Steuerung läuft über Gateway und Steuerbox – genau die Produktgruppe von Herstellern wie hier betrachtet. Sicherheitlich verschiebt sich damit der Schwerpunkt: Ein gefälschter oder fehlerhafter Massenbefehl wirkt physisch im Netz. Integrität und Verfügbarkeit werden wichtiger als Vertraulichkeit.",
+    "termine": [
+      {"datum": "2024-01-01", "was": "§ 14a: gilt für alle neuen steuerbaren Verbrauchseinrichtungen über 4,2 kW"},
+      {"datum": "2029-01-01", "was": "§ 14a: Bestandsanlagen mit alter Steuerungsvereinbarung gehen in die neue Regelung über"}
+    ],
+    "isms": "Integrität des Steuerkanals als eigenes Schutzziel im Risikoregister: nur authentisierte Befehle, Plausibilitätsgrenzen, Protokollierung jedes Befehls, gestaffelte Rollouts von Firmware.",
+    "iso27001": ["A.8.15", "A.8.24", "A.8.32"],
+    "quellen": [
+      {"titel": "Bundesnetzagentur – Integration steuerbarer Verbrauchseinrichtungen", "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html", "typ": "primär"},
+      {"titel": "EnWG § 14a (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/enwg_2005/__14a.html", "typ": "primär"}
+    ],
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "it-sikat",
+    "titel": "IT-Sicherheitskatalog der Bundesnetzagentur",
+    "kurztitel": "IT-Sicherheitskatalog",
+    "fundstelle": "bisher § 11 Abs. 1a/1b EnWG (a. F.) · Neufassung nach § 5c EnWG in Arbeit",
+    "art": "Festlegung BNetzA",
+    "ebene": "Kunden & Markt",
+    "status": "alt gilt weiter · Neufassung geplant",
+    "relevanz": "hoch",
+    "kurz": "Strom- und Gasnetzbetreiber und Betreiber großer Energieanlagen müssen ein ISMS nach ISO/IEC 27001 betreiben, ergänzt um die energiespezifischen Controls der ISO/IEC 27019. Mit NIS2 überarbeitet die Bundesnetzagentur den Katalog und erweitert ihn auf neue Adressaten wie Betreiber digitaler Energiedienste.",
+    "warum": "Die Kunden – Netz- und Messstellenbetreiber – müssen diese Anforderungen erfüllen und geben sie über Fragebögen und Verträge an ihre Lieferanten weiter. Wer die Logik von ISO 27019 kennt, beantwortet Kundenanfragen schneller und belastbarer.",
+    "termine": [],
+    "isms": "Standard-Antwortpaket für Kundenfragebögen pflegen (Zertifikat, Geltungsbereich, SoA-Auszug, Kontakt für Vorfälle). Zusagen aus Kundenverträgen ins Maßnahmenregister übernehmen.",
+    "iso27001": ["A.5.19–5.22 (Kundensicht)", "A.5.31", "ISO/IEC 27019"],
+    "quellen": [
+      {"titel": "Bundesnetzagentur – IT-Sicherheit im Energiesektor", "url": "https://bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/IT_Sicherheit/artikel.html", "typ": "primär"},
+      {"titel": "Bundesnetzagentur – Festlegung IT-Sicherheitskatalog nach § 5c EnWG", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/IT_Sicherheit/Festlegung_5cEnWG/start.html", "typ": "primär"}
+    ],
+    "offen": "Die BNetzA hatte für Herbst 2026 eine Konsultation angekündigt (Seitenstand 10.08.2026); ein Festlegungsdatum für den neuen Katalog ist noch nicht veröffentlicht. Bis dahin gelten die bisherigen Kataloge für Netz- und Anlagenbetreiber weiter.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "tr-03109",
+    "titel": "BSI TR-03109 und Schutzprofil für das Smart Meter Gateway",
+    "kurztitel": "TR-03109",
+    "fundstelle": "BSI TR-03109 Teile 1–6 · Common-Criteria-Schutzprofil BSI-CC-PP-0073 v1.3",
+    "art": "Technische Richtlinie BSI",
+    "ebene": "Produkt",
+    "status": "in Kraft · Weiterentwicklung läuft",
+    "relevanz": "hoch",
+    "kurz": "Die Technischen Richtlinien des BSI legen fest, was ein Smart Meter Gateway können und wie sicher es sein muss – von Kommunikation und Sicherheitsmodul über die Zertifikats-Infrastruktur (SM-PKI) bis zum Betrieb durch den Gateway-Administrator (Teil 6). Ein Gateway darf nur mit BSI-Zertifikat eingesetzt werden.",
+    "warum": "Das ist die Zulassungsgrundlage für das Kernprodukt. Die Common-Criteria-Prüfung reicht bis in Entwicklungsumgebung und Auslieferung – damit wird ein Teil des Unternehmens-ISMS indirekt im Produktzertifikat mitgeprüft. Der VDE FNN hat im Juni 2026 seine Lastenhefte an die TR-03109-1 Version 2.0 angepasst; Gateways der neuen Generation können in den Rollout.",
+    "termine": [],
+    "isms": "Anforderungen aus Schutzprofil und Lebenszyklus-Prüfung (Entwicklungsumgebung, Auslieferung, Schwachstellenbehebung) mit den ISMS-Controls verzahnen, damit Rezertifizierungen und ISO-Audits dieselben Nachweise nutzen.",
+    "iso27001": ["A.8.25–8.31", "A.7.1–7.4", "A.5.21"],
+    "quellen": [
+      {"titel": "BSI – Übersicht Schutzprofile und Technische Richtlinien", "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Smart-metering/Uebersicht-Schutzprofile-und-TR/uebersicht-schutzprofile-und-tr_node.html", "typ": "primär"},
+      {"titel": "VDE FNN – Update für das Smart-Meter-Gateway (24.06.2026)", "url": "https://www.vde.com/de/fnn/aktuelles/update-fuer-das-smart-meter-gateway", "typ": "sekundär"}
+    ],
+    "offen": "Die BSI-Übersicht führt TR-03109-1 noch in Version 1.1, der VDE FNN bezieht sich bereits auf Version 2.0. TR-03109-5 (Kommunikationsadapter) ist laut BSI in Vorbereitung.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "kritis-dach",
+    "titel": "KRITIS-Dachgesetz – physische Resilienz",
+    "kurztitel": "KRITIS-Dachgesetz",
+    "fundstelle": "BGBl. 2026 I Nr. 66 · in Kraft seit 17.03.2026",
+    "art": "Bundesgesetz",
+    "ebene": "Kunden & Markt",
+    "status": "in Kraft · Pflichten folgen Registrierung",
+    "relevanz": "mittel",
+    "kurz": "Ergänzt NIS2 um den physischen Schutz: Betreiber kritischer Anlagen (z. B. große Netzbetreiber) müssen sich registrieren, Risiken für ihre Anlagen bewerten und Resilienzpläne gegen Naturgefahren, Sabotage oder Ausfälle umsetzen.",
+    "warum": "Betrifft vor allem die Kunden. Für Lieferanten heißt das: mehr Fragen nach Lieferfähigkeit, Notfallplänen und physischer Sicherheit in Fertigung und Logistik.",
+    "termine": [
+      {"datum": "2026-03-17", "was": "KRITIS-Dachgesetz in Kraft"},
+      {"datum": "2027-04-17", "was": "KRITIS-Dachgesetz: Risikoanalyse frühestens fällig (9 Monate nach Registrierung)"}
+    ],
+    "isms": "Business Continuity für Lieferfähigkeit (zweite Bezugsquelle, Lagerpuffer, Notfallplan) und physische Sicherheit von Fertigung und Lager belegbar machen.",
+    "iso27001": ["A.5.29–5.30", "A.7.1–7.5", "ISO 22301"],
+    "quellen": [
+      {"titel": "Bundesregierung – Stärkerer Schutz kritischer Infrastrukturen", "url": "https://www.bundesregierung.de/breg-de/suche/kritis-dachgesetz-2383682", "typ": "primär"},
+      {"titel": "GÖRG – KRITIS-Dachgesetz tritt in Kraft (09.03.2026)", "url": "https://www.goerg.de/aktuelles/veroeffentlichungen/09-03-2026/kritis-dachgesetz-neuer-bundeseinheitlicher-rechtsrahmen-fuer-den-physischen-schutz-kritischer-infrastrukturen-tritt-in-kraft", "typ": "sekundär"}
+    ],
+    "offen": "Die konkreten Fristen hängen vom Registrierungsdatum jedes Betreibers ab; die Registrierung ist frühestens seit 17.07.2026 möglich.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "red",
+    "titel": "Funkanlagenrichtlinie (RED) – Cybersicherheit für Funkgeräte",
+    "kurztitel": "RED / EN 18031",
+    "fundstelle": "Delegierte Verordnung (EU) 2022/30 · Normen EN 18031-1/-2/-3 · Aufhebung durch (EU) 2026/339",
+    "art": "EU-Verordnung + harmonisierte Normen",
+    "ebene": "Produkt",
+    "status": "in Kraft · wird 12/2027 vom CRA abgelöst",
+    "relevanz": "hoch",
+    "kurz": "Seit 01.08.2025 müssen Funkgeräte mit Internetanbindung grundlegende Cybersicherheitsanforderungen erfüllen, um das CE-Zeichen zu tragen: Schutz des Netzes, Schutz personenbezogener Daten und Schutz vor Betrug. Die Normenreihe EN 18031 beschreibt, wie man das nachweist – mit einer Einschränkung bei Standardpasswörtern.",
+    "warum": "Gateways und Steuergeräte mit Mobilfunk (LTE, LTE450, 5G) sind Funkanlagen. Die Regeln gelten also schon heute – zwei Jahre vor den Hauptpflichten des CRA. Ab 11.12.2027 wird die Verordnung aufgehoben, um Doppelregulierung mit dem CRA zu vermeiden.",
+    "termine": [
+      {"datum": "2025-08-01", "was": "RED: Cyberanforderungen für vernetzte Funkgeräte gelten"},
+      {"datum": "2027-12-11", "was": "RED: Delegierte Verordnung 2022/30 aufgehoben – der CRA übernimmt"}
+    ],
+    "isms": "Konformitätsnachweise je Funkprodukt dokumentieren, Standardpasswörter ausschließen, Übergang RED → CRA in der Produkt-Roadmap planen, damit Nachweise wiederverwendet werden können.",
+    "iso27001": ["A.5.31", "A.8.25–8.29"],
+    "quellen": [
+      {"titel": "EUR-Lex – Delegierte Verordnung (EU) 2026/339 (Aufhebung)", "url": "https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng", "typ": "primär"},
+      {"titel": "EUR-Lex – Durchführungsbeschluss (EU) 2025/138 (EN 18031)", "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/138/oj/eng", "typ": "primär"}
+    ],
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "data-act",
+    "titel": "EU Data Act – Datenzugang bei vernetzten Produkten",
+    "kurztitel": "Data Act",
+    "fundstelle": "Verordnung (EU) 2023/2854 · gilt seit 12.09.2025",
+    "art": "EU-Verordnung",
+    "ebene": "Produkt",
+    "status": "in Kraft · Design-Pflicht seit 12.09.2026",
+    "relevanz": "mittel",
+    "kurz": "Nutzer vernetzter Produkte haben ein Recht auf die Daten, die ihr Gerät erzeugt. Für Produkte, die seit dem 12.09.2026 neu in Verkehr gebracht werden, gilt zusätzlich: Sie müssen so gebaut sein, dass diese Daten standardmäßig einfach und sicher zugänglich sind (»Access by Design«).",
+    "warum": "Gateways und Steuerboxen erzeugen Gerätedaten. Jede neue Datenschnittstelle ist auch eine neue Angriffsfläche – Zugriff muss authentisiert, protokolliert und auf das Nötige beschränkt sein.",
+    "termine": [
+      {"datum": "2026-09-12", "was": "Data Act: »Access by Design« für neu in Verkehr gebrachte vernetzte Produkte"}
+    ],
+    "isms": "Neue Datenzugänge in der Risikoanalyse vor der Markteinführung bewerten (ISO 27001 Kap. 6.3 Planung von Änderungen), Berechtigungen und Protokollierung festlegen, Datenschutz einbinden.",
+    "iso27001": ["Kap. 6.3", "A.5.15", "A.8.26"],
+    "quellen": [
+      {"titel": "EUR-Lex – Verordnung (EU) 2023/2854", "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj", "typ": "primär"},
+      {"titel": "DIHK – Data Act: Next level ab 12.09.2026", "url": "https://www.dihk.de/en/service-portal/for-business-owners-and-entrepreneurs/data-act-next-level-as-of-12-september-2026-174716", "typ": "sekundär"}
+    ],
+    "offen": "Wie der Data Act mit den speziellen Datenregeln des MsbG für Messwerte zusammenspielt, ist im Einzelfall zu klären.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "iso27001",
+    "titel": "ISO/IEC 27001 und die Normenfamilie",
+    "kurztitel": "ISO/IEC 27001",
+    "fundstelle": "ISO/IEC 27001:2022 + Amd 1:2024 · ISO/IEC 27019:2024 · ISO/IEC 27000:2026",
+    "art": "Internationale Norm",
+    "ebene": "Unternehmen",
+    "status": "aktuelle Fassung 2022 · Ergänzung 2024",
+    "relevanz": "mittel",
+    "kurz": "Die Grundnorm für Managementsysteme der Informationssicherheit. Die Übergangsfrist von der Fassung 2013 auf 2022 endete am 31.10.2025. Seit 2024 verlangt eine Ergänzung, den Klimawandel bei Kontext und interessierten Parteien zu berücksichtigen. Für Energieversorger ergänzt die ISO/IEC 27019 (aktualisiert 2024) energiespezifische Controls.",
+    "warum": "Eine neue Fassung der 27001 ist derzeit nicht angekündigt – aber die Begriffsnorm ISO/IEC 27000 ist 2026 neu erschienen, und die 27019 wurde 2024 überarbeitet. Kunden aus dem Netzbetrieb arbeiten nach 27001 + 27019 und erwarten, dass Lieferanten diese Sprache sprechen.",
+    "termine": [
+      {"datum": "2025-10-31", "was": "ISO 27001: Zertifikate nach Fassung 2013 ungültig – nur noch :2022"}
+    ],
+    "isms": "Klimawandel in Kontextanalyse (Kap. 4.1/4.2) aufnehmen, Begriffe mit ISO/IEC 27000:2026 abgleichen, Normenänderungen jährlich im Management-Review bewerten.",
+    "iso27001": ["Kap. 4.1–4.2", "Kap. 9.3"],
+    "quellen": [
+      {"titel": "ISO – ISO/IEC 27001:2022", "url": "https://www.iso.org/standard/27001", "typ": "primär"},
+      {"titel": "ISO – ISO/IEC 27000", "url": "https://www.iso.org/standard/27000", "typ": "primär"},
+      {"titel": "DQS – ISO/IEC 27000:2026 veröffentlicht", "url": "https://www.dqsglobal.com/en/explore/blog/iso-iec-27000-2026-released", "typ": "sekundär"}
+    ],
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "iec62443",
+    "titel": "IEC 62443 – Sicherheit industrieller Steuerungstechnik",
+    "kurztitel": "IEC 62443",
+    "fundstelle": "IEC 62443-4-1 (sichere Entwicklung) · IEC 62443-4-2 (Komponenten)",
+    "art": "Internationale Norm",
+    "ebene": "Produkt",
+    "status": "freiwillig · oft Kundenforderung",
+    "relevanz": "mittel",
+    "kurz": "Die Normenreihe beschreibt Sicherheit für Steuerungs- und Leittechnik (OT). Teil 4-1 regelt, wie ein Hersteller sicher entwickelt, Teil 4-2 welche Sicherheitsfunktionen eine Komponente haben muss – etwa Authentisierung, Integrität beim Start und Protokollierung.",
+    "warum": "Steuerboxen und CLS-Adapter sind OT-Komponenten im Zählerschrank. Netzbetreiber fragen IEC 62443 häufig in Ausschreibungen ab, und die Anforderungen überschneiden sich stark mit Anhang I des CRA – wer sie erfüllt, hat für den CRA vorgearbeitet.",
+    "termine": [],
+    "isms": "Sicheren Entwicklungsprozess so beschreiben, dass er ISO 27001 (A.8.25–8.29), IEC 62443-4-1 und CRA Anhang I zugleich abdeckt – eine Maßnahme, mehrere Nachweise.",
+    "iso27001": ["A.8.25–8.29"],
+    "quellen": [
+      {"titel": "IEC – Webstore IEC 62443-4-1", "url": "https://webstore.iec.ch/en/publication/33615", "typ": "primär"},
+      {"titel": "IEC – Webstore IEC 62443-4-2", "url": "https://webstore.iec.ch/en/publication/34421", "typ": "primär"}
+    ],
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  },
+  {
+    "id": "dsgvo",
+    "titel": "DSGVO – Messwerte sind personenbezogene Daten",
+    "kurztitel": "DSGVO",
+    "fundstelle": "Verordnung (EU) 2016/679 · ergänzend Datenschutzregeln im MsbG",
+    "art": "EU-Verordnung",
+    "ebene": "Unternehmen",
+    "status": "in Kraft",
+    "relevanz": "mittel",
+    "kurz": "Verbrauchswerte aus dem Zähler verraten, wann jemand zu Hause ist, schläft oder verreist – sie sind personenbezogen. Datenpannen müssen innerhalb von 72 Stunden der Aufsichtsbehörde gemeldet werden, bei hohem Risiko auch den Betroffenen.",
+    "warum": "Hersteller kommen mit Messwerten vor allem in Pilot-, Test- und Serviceprojekten in Berührung. Dort entstehen typische Datenpannen – etwa Echtdaten auf einem offenen Laufwerk.",
+    "termine": [],
+    "isms": "Keine Echtdaten in Test und Entwicklung (Maskierung), Auftragsverarbeitungsverträge für Serviceprojekte, gemeinsamer Meldeprozess für Datenpannen und Sicherheitsvorfälle mit der/dem Datenschutzbeauftragten.",
+    "iso27001": ["A.5.34", "A.8.11", "A.8.33"],
+    "quellen": [
+      {"titel": "EUR-Lex – Verordnung (EU) 2016/679", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj", "typ": "primär"}
+    ],
+    "offen": "Die EU-Kommission hat mit dem »Digital Omnibus« Änderungen an mehreren Digitalgesetzen vorgeschlagen, darunter eine gemeinsame Meldestelle für Vorfälle; das Gesetzgebungsverfahren läuft noch.",
+    "geprueft": true,
+    "geprueft_am": "2026-12-12"
+  }
+]
