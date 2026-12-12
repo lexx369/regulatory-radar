@@ -5,6 +5,14 @@
 <div class="flow"><span>Beobachten</span><i>→</i><span>Eingang</span><i>→</i><span>Gegen Primärquelle prüfen</span><i>→</i><span>Betroffenheit &amp; Relevanz</span><i>→</i><span>Maßnahme im ISMS</span><i>→</i><span>Management-Review</span></div>
 <p>Meldungen von Behörden und Gremien landen automatisch im <a href="eingang.html">Eingang</a>. Erst wenn eine Aussage am Originaltext – Gesetz, Amtsblatt, Behördenseite oder Normungsgremium – geprüft ist, wird daraus ein Eintrag. Jeder Eintrag beschreibt, was gilt, warum es relevant ist und was ein Informationssicherheits-Managementsystem (ISMS) daraus machen sollte.</p>
 
+<h3>Automatische Aktualisierung</h3>
+<p>Jeden Morgen um 06:15 Uhr läuft ein automatischer Job (GitHub Actions):</p>
+<p>1. <b>Abrufen</b> – die Newsfeeds von BSI, Bundesnetzagentur, EU-Kommission und Fachpresse (<a href="quellen.html#feeds">Liste der Feeds</a>).<br>
+2. <b>Filtern</b> – nach Kernthemen (Smart Metering, Messstellenbetrieb, § 14a, CRA, NIS2, KRITIS, IT-Sicherheitskatalog, TR-03109) und Umfeld.<br>
+3. <b>Prüfen</b> – ein Skript kontrolliert alle Einträge auf Pflichtfelder, gültige Werte, Primärquelle und Alter der Prüfung.<br>
+4. <b>Bauen und veröffentlichen</b> – nur wenn sich etwas geändert hat.</p>
+<p>Zusätzlich prüft der Job <b>jeden Montag alle Quellen-Links</b> auf Erreichbarkeit. Automatisch landen neue Meldungen nur im <a href="eingang.html">Eingang</a> – in die geprüften Anforderungen kommt nichts ohne Prüfung gegen die Primärquelle durch einen Menschen.</p>
+
 <h3>Drei Ebenen</h3>
 <p><b>Unternehmen</b> – Pflichten für die Organisation selbst, etwa NIS2 oder DSGVO.<br>
 <b>Produkt</b> – Pflichten für Geräte und Software, etwa Cyber Resilience Act, Funkanlagenrichtlinie oder BSI TR-03109.<br>
@@ -20,7 +28,7 @@
 <p>1. Jede Aussage hat eine verlinkte Quelle; Primärquellen haben Vorrang vor Fachpresse.<br>
 2. Jeder Eintrag trägt ein Prüfdatum. Ungeprüfte Einträge werden nicht veröffentlicht – das erzwingt das Build-Skript.<br>
 3. Widersprechen sich Quellen oder fehlt ein offizieller Stand, steht das sichtbar unter <b>»Noch offen – beobachten«</b>, statt geraten zu werden.<br>
-4. Vor jeder Veröffentlichung prüft ein Skript Pflichtfelder, Datumsangaben und die Erreichbarkeit aller Links.<br>
+4. Vor jeder Veröffentlichung prüft ein Skript Pflichtfelder und Datumsangaben. Die Erreichbarkeit aller Links wird bei jeder inhaltlichen Änderung und zusätzlich jeden Montag automatisch geprüft.<br>
 5. Normen der ISO und IEC sind kostenpflichtig – hier stehen nur Ausgabestand und Bedeutung, keine Normtexte.</p>
 
 <h3>Bezug zur ISO/IEC 27001</h3>

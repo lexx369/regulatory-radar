@@ -39,6 +39,7 @@ HERAUSGEBER = [
     ("iec.ch", "Normungsgremien (ISO, IEC, CEN-CENELEC, VDE)"),
     ("cencenelec.eu", "Normungsgremien (ISO, IEC, CEN-CENELEC, VDE)"),
     ("vde.com", "Normungsgremien (ISO, IEC, CEN-CENELEC, VDE)"),
+    ("heise.de", "Fachpresse, Kammern und Kanzleien"),
 ]
 
 
@@ -196,7 +197,7 @@ def main() -> None:
     order = [n for _, n in HERAUSGEBER] + ["Fachpresse, Kammern und Kanzleien"]
     n_prim = sum(1 for s in by_url.values() if s["typ"] == "primär")
     quellen_body = f"""<section class="hero"><h1>Quellen</h1>
-<p>Woher jede Aussage auf dieser Seite stammt. {len(by_url)} Quellen, davon {n_prim} Primärquellen – Gesetze, Amtsblatt, Behörden und Normungsgremien. Fachpresse dient nur zur Einordnung.</p></section>"""
+<p>Woher jede Aussage auf dieser Seite stammt. {len(by_url)} Quellen, davon {n_prim} Primärquellen – Gesetze, Amtsblatt, Behörden und Normungsgremien. Fachpresse dient nur zur Einordnung. Weiter unten: die <a href="#feeds">automatisch beobachteten Newsfeeds</a>.</p></section>"""
     seen = set()
     for g in order:
         if g in seen or g not in groups:
@@ -213,6 +214,17 @@ def main() -> None:
             for s in sorted(groups[g], key=lambda s: s["titel"])
         )
         quellen_body += f'<h2 class="sec">{e(g)}</h2><table><thead><tr><th>Quelle</th><th>Art</th><th>Belegt</th></tr></thead><tbody>{rows}</tbody></table>'
+
+    # Zweiter Teil: automatisch beobachtete Newsfeeds (aus data/feed.json)
+    feed_rows = "".join(
+        f'<tr><td><a href="{e(f["url"])}">{e(f["name"])}</a></td><td>{e(herausgeber(f["url"]))}</td>'
+        f'<td>{e(f["filter"])}</td>'
+        f'<td>{(str(f.get("treffer", 0)) + " Meldungen") if f.get("ok") else "zuletzt nicht erreichbar – bisherige Meldungen behalten"}</td></tr>'
+        for f in feed.get("feeds", [])
+    ) or '<tr><td colspan="4">Noch kein Abruf.</td></tr>'
+    quellen_body += f"""<h2 class="sec" id="feeds">Automatisch beobachtete Newsfeeds</h2>
+<p class="sec">Diese Feeds werden jeden Morgen um 06:15 Uhr abgerufen und nach Stichworten gefiltert. Treffer der letzten {e(feed.get('tage', 60))} Tage erscheinen ungeprüft im <a href="eingang.html">Eingang</a> – sie belegen keine Aussage, sondern sind Hinweise, die erst gegen die Primärquelle geprüft werden. Letzter Abruf: {e(feed.get('aktualisiert') or '–')}.</p>
+<table><thead><tr><th>Feed</th><th>Herausgeber</th><th>Filter</th><th>Letzter Abruf</th></tr></thead><tbody>{feed_rows}</tbody></table>"""
 
     OUT.mkdir(exist_ok=True)
     for fn, title, body in [

@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -92,10 +93,22 @@ def treffer(s: str, muster: dict) -> list[str]:
 def main() -> None:
     grenze = datetime.now(timezone.utc) - timedelta(days=TAGE)
     gesammelt, status = {}, []
+    alt_pfad = ROOT / "data" / "feed.json"
+    alt = json.loads(alt_pfad.read_text(encoding="utf-8-sig")).get("items", []) if alt_pfad.exists() else []
+    feeds_meta = []
     for name, url, nur_kern in FEEDS:
+        meta = {"name": name, "url": url, "filter": "nur Kernthemen" if nur_kern else "Kernthemen + Umfeld"}
+        feeds_meta.append(meta)
         try:
-            r = requests.get(url, headers=HEADERS, timeout=30)
-            r.raise_for_status()
+            for versuch in (1, 2):  # ein zweiter Versuch bei kurzen Aussetzern
+                try:
+                    r = requests.get(url, headers=HEADERS, timeout=30)
+                    r.raise_for_status()
+                    break
+                except requests.RequestException:
+                    if versuch == 2:
+                        raise
+                    time.sleep(5)
             n = 0
             for titel, link, datum, beschr in items_from(r.content):
                 if not link.startswith(("https://", "http://")) or not titel:
@@ -113,11 +126,22 @@ def main() -> None:
                 })
                 n += 1
             status.append(f"{name}: {n}")
+            meta.update(ok=True, treffer=n)
         except (requests.RequestException, ET.ParseError) as ex:
             status.append(f"{name}: FEHLER {type(ex).__name__}")
+            # Feed nicht erreichbar: bisherige Meldungen dieses Feeds behalten (sofern noch im Zeitraum)
+            behalten = [i for i in alt if i.get("quelle") == name and i.get("datum", "") >= grenze.date().isoformat()]
+            for i in behalten:
+                gesammelt.setdefault(i["url"], i)
+            meta.update(ok=False, treffer=len(behalten), fehler=type(ex).__name__, behalten=True)
     items = sorted(gesammelt.values(), key=lambda i: (i["stufe"] != "Kern", i["datum"]), reverse=False)
     items = sorted(items, key=lambda i: i["datum"], reverse=True)[:MAX_ITEMS]
-    out = {"aktualisiert": datetime.now().strftime("%d.%m.%Y %H:%M"), "quellen": status, "items": items}
+    try:  # Zeit immer in deutscher Ortszeit ausweisen (GitHub Actions läuft in UTC)
+        from zoneinfo import ZoneInfo
+        jetzt = datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y %H:%M Uhr")
+    except Exception:
+        jetzt = datetime.now(timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+    out = {"aktualisiert": jetzt, "tage": TAGE, "quellen": status, "feeds": feeds_meta, "items": items}
     (ROOT / "data" / "feed.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print("\n".join(status))
     print(f"{len(items)} Meldungen, davon {sum(i['stufe'] == 'Kern' for i in items)} Kernthemen")
