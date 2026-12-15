@@ -17,4 +17,19 @@
 <p class="sec" style="margin-top:18px">Abgerufene Feeds (Treffer): BSI – Presse: 2 · BSI – Produktzertifizierung: 4 · BNetzA – Pressemitteilungen: 3 · EU-Kommission – Digitalstrategie: 0 · heise Security: 0</p></main>
 <footer class="wrap">Privates, nicht kommerzielles Projekt von <a href="https://github.com/lexx369">Alexej S.</a> · Stand 12.12.2026 ·
 Keine Rechtsberatung – maßgeblich ist immer der verlinkte Originaltext. Jeder Eintrag nennt seine Primärquelle und das Datum der letzten Prüfung.</footer>
+<script>
+(function(){
+  var n=new Date(), h=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  function tage(s){var p=s.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-h)/864e5);}
+  function txt(t){return t<0?'vorbei':t===0?'heute':t===1?'morgen':'in '+t+' Tagen';}
+  document.querySelectorAll('[data-datum]').forEach(function(el){
+    var t=tage(el.getAttribute('data-datum')); el.textContent=txt(t);
+    if(el.parentNode&&el.parentNode.classList) el.parentNode.classList.toggle('past',t<0);
+  });
+  document.querySelectorAll('[data-naechste]').forEach(function(el){
+    var k=el.getAttribute('data-naechste').split(' ').filter(function(s){return s&&tage(s)>=0;});
+    el.textContent=k.length?txt(tage(k[0])):'–';
+  });
+})();
+</script>
 </body></html>

@@ -84,6 +84,7 @@ def page(title: str, active: str, body: str, stand: str) -> str:
 <main class="wrap">{body}</main>
 <footer class="wrap">Privates, nicht kommerzielles Projekt von <a href="{e(SITE['profil'])}">{e(SITE['autor'])}</a> · Stand {e(stand)} ·
 Keine Rechtsberatung – maßgeblich ist immer der verlinkte Originaltext. Jeder Eintrag nennt seine Primärquelle und das Datum der letzten Prüfung.</footer>
+{TAGE_JS}
 </body></html>"""
 
 
@@ -106,6 +107,33 @@ def card(x: dict) -> str:
 </article>"""
 
 
+def tage_text(delta: int) -> str:
+    if delta < 0:
+        return "vorbei"
+    return "heute" if delta == 0 else ("morgen" if delta == 1 else f"in {delta} Tagen")
+
+
+# Die Seite wird nur einmal täglich gebaut (und GitHub startet geplante Läufe oft
+# Stunden zu spät). Damit »in X Tagen« trotzdem immer stimmt, rechnet der Browser
+# die Abstände beim Laden anhand des heutigen Datums neu. Ohne JavaScript bleibt
+# der Wert vom letzten Bau stehen.
+TAGE_JS = """<script>
+(function(){
+  var n=new Date(), h=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+  function tage(s){var p=s.split('-');return Math.round((Date.UTC(+p[0],p[1]-1,+p[2])-h)/864e5);}
+  function txt(t){return t<0?'vorbei':t===0?'heute':t===1?'morgen':'in '+t+' Tagen';}
+  document.querySelectorAll('[data-datum]').forEach(function(el){
+    var t=tage(el.getAttribute('data-datum')); el.textContent=txt(t);
+    if(el.parentNode&&el.parentNode.classList) el.parentNode.classList.toggle('past',t<0);
+  });
+  document.querySelectorAll('[data-naechste]').forEach(function(el){
+    var k=el.getAttribute('data-naechste').split(' ').filter(function(s){return s&&tage(s)>=0;});
+    el.textContent=k.length?txt(tage(k[0])):'–';
+  });
+})();
+</script>"""
+
+
 def timeline(entries: list[dict], today: date) -> str:
     rows = []
     for x in entries:
@@ -117,11 +145,11 @@ def timeline(entries: list[dict], today: date) -> str:
     out = []
     for td, t, x in rows:
         delta = (td - today).days
-        when = "vorbei" if delta < 0 else ("heute" if delta == 0 else f"in {delta} Tagen")
+        when = tage_text(delta)
         out.append(
             f'<div class="tl{" past" if delta < 0 else ""}"><div class="d">{td.strftime("%d.%m.%Y")}</div>'
             f'<div class="w">{e(t["was"])}<small><a href="alle.html#{e(x["id"])}">{e(x["kurztitel"])}</a></small></div>'
-            f'<div class="in">{when}</div></div>'
+            f'<div class="in" data-datum="{td.isoformat()}">{when}</div></div>'
         )
     return '<div class="timeline">' + "".join(out) + "</div>"
 
@@ -139,7 +167,8 @@ def main() -> None:
     upcoming = sorted(
         d(t["datum"]) for x in entries for t in x.get("termine", []) if d(t["datum"]) >= today
     )
-    naechste = f"in {(upcoming[0] - today).days} Tagen" if upcoming else "–"
+    naechste = tage_text((upcoming[0] - today).days) if upcoming else "–"
+    alle_termine = " ".join(sorted({u.isoformat() for u in upcoming}))
 
     index = f"""
 <section class="hero"><h1>Welche Regeln kommen auf Hersteller von Smart-Metering-Technik zu?</h1>
@@ -148,7 +177,7 @@ def main() -> None:
 <div class="stats">
 <div class="stat"><b>{len(entries)}</b><small>Anforderungen beobachtet</small></div>
 <div class="stat"><b>{len(hoch)}</b><small>mit hoher Relevanz</small></div>
-<div class="stat"><b>{naechste}</b><small>bis zur nächsten Frist</small></div>
+<div class="stat"><b data-naechste="{alle_termine}">{naechste}</b><small>bis zur nächsten Frist</small></div>
 <div class="stat"><b>{sum(1 for i in feed.get('items', []) if i.get('stufe') == 'Kern')}</b><small>Meldungen zu Kernthemen im <a href="eingang.html">Eingang</a></small></div></div>
 <h2 class="sec">Fristen auf einen Blick</h2><p class="sec">Was in den nächsten zwei Jahren wirksam wird.</p>
 {timeline(entries, today)}
