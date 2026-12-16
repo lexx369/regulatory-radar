@@ -1,10 +1,10 @@
 {
- "aktualisiert": "16.12.2026 02:05 Uhr",
+ "aktualisiert": "16.12.2026 16:56 Uhr",
  "tage": 60,
  "quellen": [
   "BSI – Presse: 1",
   "BSI – Produktzertifizierung: 4",
-  "BNetzA – Pressemitteilungen: 3",
+  "BNetzA – Pressemitteilungen: 2",
   "EU-Kommission – Digitalstrategie: 0",
   "heise Security: 0"
  ],
@@ -28,7 +28,7 @@
    "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926",
    "filter": "Kernthemen + Umfeld",
    "ok": true,
-   "treffer": 3
+   "treffer": 2
   },
   {
    "name": "EU-Kommission – Digitalstrategie",
@@ -60,16 +60,6 @@
    "datum": "2026-12-16",
    "titel": "Bundesnetzagentur erlässt Festlegung HEDWIG zur Erhebung und Veröffentlichung von Energiemarktdaten",
    "url": "http://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261127_Hedwig.html",
-   "quelle": "BNetzA – Pressemitteilungen",
-   "stufe": "Umfeld",
-   "treffer": [
-    "Energierecht"
-   ]
-  },
-  {
-   "datum": "2026-12-16",
-   "titel": "Monitoringbericht 2026: Wettbewerbliche und regulatorische Herausforderungen auf den Energiemärkten in Zeiten des Wandels",
-   "url": "http://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261125_Monitoringbericht.html",
    "quelle": "BNetzA – Pressemitteilungen",
    "stufe": "Umfeld",
    "treffer": [
