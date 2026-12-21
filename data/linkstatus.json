@@ -1,5 +1,5 @@
 {
- "geprueft": "15.12.2026 00:32 Uhr",
+ "geprueft": "21.12.2026 14:35 Uhr",
  "ort": "GitHub Actions (Rechenzentrum USA)",
  "links": {
   "https://bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/IT_Sicherheit/artikel.html": {
@@ -64,20 +64,16 @@
    "detail": "HTTP 403 – Seite sperrt automatische Abrufe, im Browser prüfen"
   },
   "https://www.gesetze-im-internet.de/bsig_2025/": {
-   "status": "gesperrt",
-   "detail": "ConnectTimeout – Portal sperrt Verbindungen aus Rechenzentren außerhalb Deutschlands; lokal prüfen"
+   "status": "aktiv"
   },
   "https://www.gesetze-im-internet.de/enwg_2005/__14a.html": {
-   "status": "gesperrt",
-   "detail": "ConnectTimeout – Portal sperrt Verbindungen aus Rechenzentren außerhalb Deutschlands; lokal prüfen"
+   "status": "aktiv"
   },
   "https://www.gesetze-im-internet.de/messbg/__29.html": {
-   "status": "gesperrt",
-   "detail": "ConnectTimeout – Portal sperrt Verbindungen aus Rechenzentren außerhalb Deutschlands; lokal prüfen"
+   "status": "aktiv"
   },
   "https://www.gesetze-im-internet.de/messbg/__45.html": {
-   "status": "gesperrt",
-   "detail": "ConnectTimeout – Portal sperrt Verbindungen aus Rechenzentren außerhalb Deutschlands; lokal prüfen"
+   "status": "aktiv"
   },
   "https://www.goerg.de/aktuelles/veroeffentlichungen/09-03-2026/kritis-dachgesetz-neuer-bundeseinheitlicher-rechtsrahmen-fuer-den-physischen-schutz-kritischer-infrastrukturen-tritt-in-kraft": {
    "status": "aktiv"
