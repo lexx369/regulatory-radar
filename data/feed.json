@@ -1,10 +1,10 @@
 {
- "aktualisiert": "21.12.2026 13:53 Uhr",
+ "aktualisiert": "22.12.2026 13:37 Uhr",
  "tage": 60,
  "quellen": [
   "BSI – Presse: 1",
   "BSI – Produktzertifizierung: 4",
-  "BNetzA – Pressemitteilungen: 0",
+  "BNetzA – Pressemitteilungen: 1",
   "EU-Kommission – Digitalstrategie: 0",
   "heise Security: 0"
  ],
@@ -28,7 +28,7 @@
    "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926",
    "filter": "Kernthemen + Umfeld",
    "ok": true,
-   "treffer": 0
+   "treffer": 1
   },
   {
    "name": "EU-Kommission – Digitalstrategie",
@@ -46,6 +46,16 @@
   }
  ],
  "items": [
+  {
+   "datum": "2026-12-22",
+   "titel": "Digital Services Coordinator in der Bundesnetzagentur zertifiziert weiteren Trusted Flagger",
+   "url": "http://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261221_DSC.html",
+   "quelle": "BNetzA – Pressemitteilungen",
+   "stufe": "Umfeld",
+   "treffer": [
+    "Zertifizierung"
+   ]
+  },
   {
    "datum": "2026-12-04",
    "titel": "Ein Jahr NIS-2-Umsetzung: Meilenstein auf dem Weg zur resilienten Cybernation Deutschland",
